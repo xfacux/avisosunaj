@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>avisos unaj</title>
+  <link rel="stylesheet" href="styles.css?v=20261205a">
+  <link rel="stylesheet" href="/theme.css" id="tema-hoja">
+</head>
+<body>
+
+  <!-- Borde derecho vertical -->
+  <div class="borde-derecho" aria-hidden="true"></div>
+
+  <!-- Encabezado horizontal superior -->
+  <header class="encabezado">
+    <div class="encabezado-franja" aria-hidden="true"></div>
+    <div class="encabezado-contenido">
+      <span class="nombre-sitio">avisos unaj</span>
+      <button id="cambiar-tema" class="btn-tema" type="button" aria-label="Cambiar tema de color" title="Cambiar tema">
+        <span class="icono-luna" aria-hidden="true">☾</span>
+        <span class="icono-sol" aria-hidden="true">☼</span>
+      </button>
+      <span class="marca">Facu</span>
+      <button id="acceso-privado" class="boton-invisible" aria-label="Acceso" tabindex="-1"></button>
+    </div>
+  </header>
+
+  <!-- Zona principal: aquí se agregarán más secciones -->
+  <main class="contenido">
+
+    <!-- ==================== CUADRO CENTRAL ==================== -->
+    <section class="cuadro-central">
+      <img src="avisosunajfoto.png" alt="Logo Avisos UNAJ" class="logo-sitio">
+      <h2 class="cuadro-central-titulo">BIENVENIDOS A LA WEB OFICIAL DE AVISOS UNAJ</h2>
+      <a href="#" id="boton-grupos" class="cuadro-central-boton cuadro-central-boton-whatsapp">GRUPOS DE WHATSAPP</a>
+      <a href="#" id="boton-recomendaciones" class="cuadro-central-boton">RECOMENDACIONES DE PROFES</a>
+      <a href="#" id="boton-faq" class="cuadro-central-boton cuadro-central-boton-azul">PREGUNTAS FRECUENTES</a>
+    </section>
+
+    <!-- ==================== RECOMENDACIONES DE PROFES ==================== -->
+    <section id="zona-recomendaciones" class="recomendaciones" hidden>
+      <button id="volver-recomendaciones" class="boton-volver" type="button">← Volver</button>
+
+      <!-- Pantalla principal: recomendar + ver (categorías) lado a lado -->
+      <div id="recom-secciones" class="recom-secciones">
+        <h3 class="recom-pantalla-titulo">RECOMENDACIONES DE PROFES</h3>
+        <div class="recom-columnas">
+          <div class="recom-col-opinar">
+            <div class="recom-opinar">
+              <h4 class="recom-opinar-titulo">Dejá tu recomendación</h4>
+              <form id="form-nueva-opinion" class="recom-opinar-form">
+                <label class="recom-opinar-campo">
+                  <span>Materia</span>
+                  <input type="text" id="opinion-materia" class="admin-input" placeholder="Materia / curso" maxlength="120" list="lista-materias" required>
+                  <datalist id="lista-materias"></datalist>
+                </label>
+                <label class="recom-opinar-campo">
+                  <span>Nombre del profe</span>
+                  <input type="text" id="opinion-profe" class="admin-input" placeholder="Nombre del profesor" maxlength="120" list="lista-profes" required>
+                  <datalist id="lista-profes"></datalist>
+                </label>
+                <label class="recom-opinar-campo">
+                  <span>Calificación</span>
+<div class="recom-estrellas" id="recom-estrellas-select" role="radiogroup" aria-label="Calificación con estrellas">
+                  <button type="button" class="recom-estrella" data-valor="1" aria-label="1 estrella">☆</button>
+                  <button type="button" class="recom-estrella" data-valor="2" aria-label="2 estrellas">☆</button>
+                  <button type="button" class="recom-estrella" data-valor="3" aria-label="3 estrellas">☆</button>
+                  <button type="button" class="recom-estrella" data-valor="4" aria-label="4 estrellas">☆</button>
+                  <button type="button" class="recom-estrella" data-valor="5" aria-label="5 estrellas">☆</button>
+                </div>
+                  <input type="hidden" id="opinion-estrellas" value="0">
+                </label>
+                <label class="recom-opinar-campo">
+                  <span>Tu opinión</span>
+                  <textarea id="opinion-experiencia" class="admin-input" placeholder="Contá tu experiencia con el profe..." maxlength="2000" rows="4" required></textarea>
+                </label>
+                <div class="recom-opinar-mensaje" id="opinion-mensaje" hidden></div>
+                <button type="submit" class="modal-enviar" id="btn-enviar-opinion">Enviar recomendación</button>
+              </form>
+            </div>
+          </div>
+          <div class="recom-col-ver">
+            <div class="recom-ver-panel">
+              <h4 class="recom-opinar-titulo">Ver recomendaciones</h4>
+              <p class="recom-seccion-hint">Navegá por categorías para encontrar las recomendaciones publicadas:</p>
+              <input type="text" id="recom-buscador-cat" class="admin-input recom-buscador" placeholder="Buscar materia..." autocomplete="off">
+              <div id="recom-nivel-categorias" class="recom-nivel"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pantalla de materias de una categoría -->
+      <div id="recom-subs-pantalla" class="recom-seccion-contenido" hidden>
+        <button id="recom-atras-subs-pantalla" class="boton-volver" type="button">← Volver</button>
+        <h3 id="recom-subs-titulo" class="recom-pantalla-titulo"></h3>
+<p class="recom-seccion-hint">Elegí una materia para ver sus recomendaciones:</p>
+<div id="recom-subs-filtro" class="recom-subs-filtro" hidden>
+  <span class="recom-subs-filtro-titulo">Filtrar por calificaciones:</span>
+  <div class="recom-subs-filtro-botones">
+    <button type="button" class="recom-subs-filtro-btn activo" data-filtro-estrellas="0">Todas</button>
+    <button type="button" class="recom-subs-filtro-btn" data-filtro-estrellas="5">★★★★★</button>
+    <button type="button" class="recom-subs-filtro-btn" data-filtro-estrellas="4">★★★★☆</button>
+    <button type="button" class="recom-subs-filtro-btn" data-filtro-estrellas="3">★★★☆☆</button>
+    <button type="button" class="recom-subs-filtro-btn" data-filtro-estrellas="2">★★☆☆☆</button>
+    <button type="button" class="recom-subs-filtro-btn" data-filtro-estrellas="1">★☆☆☆☆</button>
+  </div>
+  <p id="recom-subs-filtro-info" class="recom-subs-filtro-info"></p>
+</div>
+<div class="recom-cuadro">
+<div id="recom-subs-lista" class="recom-secciones-lista"></div>
+</div>
+      </div>
+
+      <!-- Pantalla de recomendaciones de una materia -->
+      <div id="recom-seccion-contenido" class="recom-seccion-contenido" hidden>
+        <button id="recom-atras-secciones" class="boton-volver" type="button">← Volver</button>
+        <h3 id="recom-seccion-titulo" class="recom-pantalla-titulo"></h3>
+
+        <div id="recom-op-filtro" class="recom-subs-filtro" hidden>
+          <span class="recom-subs-filtro-titulo">Filtrar por calificaciones:</span>
+          <div class="recom-subs-filtro-botones">
+            <button type="button" class="recom-subs-filtro-btn activo" data-filtro-estrellas-op="0">Todas</button>
+            <button type="button" class="recom-subs-filtro-btn" data-filtro-estrellas-op="5">★★★★★</button>
+            <button type="button" class="recom-subs-filtro-btn" data-filtro-estrellas-op="4">★★★★☆</button>
+            <button type="button" class="recom-subs-filtro-btn" data-filtro-estrellas-op="3">★★★☆☆</button>
+            <button type="button" class="recom-subs-filtro-btn" data-filtro-estrellas-op="2">★★☆☆☆</button>
+            <button type="button" class="recom-subs-filtro-btn" data-filtro-estrellas-op="1">★☆☆☆☆</button>
+          </div>
+          <p id="recom-op-filtro-info" class="recom-subs-filtro-info"></p>
+        </div>
+
+        <div id="lista-recomendaciones" class="recom-lista"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL DE ADMINISTRACIÓN ==================== -->
+    <section id="area-privada" class="admin-panel" hidden>
+      <aside class="admin-lateral">
+        <nav class="admin-nav">
+          <button class="admin-nav-item activo" data-admin-seccion="contrasena" type="button">Contraseña</button>
+          <button class="admin-nav-item" data-admin-seccion="configuracion" type="button">Configuración</button>
+          <button class="admin-nav-item" data-admin-seccion="recomendaciones" type="button">Recomendaciones</button>
+          <button class="admin-nav-item" data-admin-seccion="faq" type="button">Preguntas frecuentes</button>
+          <button class="admin-nav-item" data-admin-seccion="grupos" type="button">Grupos de WhatsApp</button>
+        </nav>
+        <div class="admin-nav-pie">
+          <button id="btn-cerrar-sesion" class="btn-cerrar-sesion">Cerrar sesión</button>
+        </div>
+      </aside>
+
+      <div class="admin-contenido">
+
+        <!-- ---- Sección: Contraseña ---- -->
+        <section id="admin-seccion-contrasena" class="admin-seccion-panel">
+          <h2 class="admin-titulo">Contraseña</h2>
+          <p class="admin-sub">Gestioná la contraseña de administrador y la seguridad de acceso.</p>
+
+          <form id="form-cambiar-clave" autocomplete="off">
+            <label for="clave-actual">Contraseña actual</label>
+            <input type="password" id="clave-actual" class="admin-input" autocomplete="current-password" required>
+
+            <label for="clave-nueva">Nueva contraseña</label>
+            <input type="password" id="clave-nueva" class="admin-input" autocomplete="new-password" required>
+
+            <label for="clave-nueva-rep">Confirmar nueva contraseña</label>
+            <input type="password" id="clave-nueva-rep" class="admin-input" autocomplete="new-password" required>
+
+            <p class="cambio-aviso">Mínimo 8 caracteres, con letras y números. Al cambiarla, todas las demás sesiones se cierran.</p>
+            <p id="cambio-error" class="modal-error" hidden></p>
+            <p id="cambio-ok" class="cambio-ok" hidden></p>
+            <button type="submit" id="btn-cambiar-clave" class="modal-enviar">Cambiar contraseña</button>
+          </form>
+
+          <div class="admin-seguridad">
+            <h3>Seguridad del acceso</h3>
+            <ul>
+              <li>La contraseña se guarda cifrada (scrypt) en el servidor, nunca en el navegador.</li>
+              <li>Tras 5 intentos fallidos, el acceso se bloquea por 15 minutos.</li>
+              <li>Al cambiar la contraseña, todas las sesiones anteriores se cierran.</li>
+              <li>Sesión protegida con cookie HttpOnly y firma HMAC en el servidor.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ---- Sección: Configuración ---- -->
+        <section id="admin-seccion-configuracion" class="admin-seccion-panel" hidden>
+          <h2 class="admin-titulo">Configuración</h2>
+          <p class="admin-sub">Personalizá los colores de la página. Los cambios se aplican en tiempo real y quedan guardados de forma segura en el servidor.</p>
+
+          <div class="admin-campo">
+            <label for="cfg-acento">Color principal</label>
+            <div class="admin-campo-fila">
+              <input type="color" id="cfg-acento" value="#2563eb">
+              <span id="cfg-acento-texto" class="admin-valor">#2563eb</span>
+            </div>
+          </div>
+
+          <div class="admin-campo">
+            <label for="cfg-fondo">Color de fondo (tema claro)</label>
+            <div class="admin-campo-fila">
+              <input type="color" id="cfg-fondo" value="#ffffff">
+              <span id="cfg-fondo-texto" class="admin-valor">#ffffff</span>
+            </div>
+          </div>
+
+          <div class="admin-campo">
+            <label for="cfg-fondo-oscuro">Color de fondo (tema oscuro)</label>
+            <div class="admin-campo-fila">
+              <input type="color" id="cfg-fondo-oscuro" value="#0f172a">
+              <span id="cfg-fondo-oscuro-texto" class="admin-valor">#0f172a</span>
+            </div>
+          </div>
+
+          <div class="estructura-admin">
+            <h3>Categorías y materias</h3>
+            <p class="cambio-aviso">Creá tus categorías. Dentro de cada categoría podés agregar materias. Los visitantes navegan así: categoría → materia → recomendaciones.</p>
+            <form id="form-nueva-categoria" class="secciones-crear">
+              <input type="text" id="nueva-categoria-nombre" class="admin-input" placeholder="Nombre de la categoría (ej: Materias)" maxlength="80">
+              <button type="submit" id="btn-crear-categoria" class="modal-enviar">Crear categoría</button>
+            </form>
+            <p id="categoria-error" class="modal-error" hidden></p>
+            <div id="admin-estructura-lista" class="estructura-lista"></div>
+          </div>
+
+          <p id="config-error" class="modal-error" hidden></p>
+          <p id="config-ok" class="cambio-ok" hidden></p>
+
+          <div class="admin-acciones">
+            <button id="btn-guardar-config" class="modal-enviar">Guardar cambios</button>
+            <button id="btn-restablecer-config" class="btn-cerrar-sesion">Restablecer</button>
+          </div>
+        </section>
+
+        <!-- ---- Sección: Recomendaciones ---- -->
+        <section id="admin-seccion-recomendaciones" class="admin-seccion-panel" hidden>
+          <h2 class="admin-titulo">Recomendaciones</h2>
+          <p class="admin-sub">Elegí una sección para administrar su contenido, o revisá las opiniones que envían los visitantes.</p>
+
+          <div class="secciones-admin">
+            <h3>1. Elegir categoría y materia</h3>
+            <select id="admin-cat-select" class="admin-input">
+              <option value="">— Elige una categoría —</option>
+            </select>
+            <select id="admin-sub-select" class="admin-input">
+              <option value="">— Elige una materia —</option>
+            </select>
+          </div>
+
+          <div class="admin-seccion-gestor" id="admin-seccion-gestor" hidden>
+            <div class="admin-gestor-cabecera">
+              <h3 id="admin-seccion-titulo">Materia</h3>
+              <button type="button" id="btn-agregar-item" class="modal-enviar">+ Agregar recomendación</button>
+              <button type="button" id="btn-mover-sub" class="admin-mover-btn" title="Mover a otra categoría">⟳</button>
+            </div>
+            <div id="mover-sub-panel" class="mover-sub-panel" hidden>
+              <label class="mover-sub-label">Mover a categoría:
+                <select id="mover-sub-cat" class="admin-input"></select>
+              </label>
+              <div class="mover-sub-acciones">
+                <button type="button" id="btn-confirmar-mover" class="modal-enviar">Mover</button>
+                <button type="button" id="btn-cancelar-mover" class="btn-cerrar-sesion">Cancelar</button>
+              </div>
+              <p id="mover-sub-error" class="modal-error" hidden></p>
+              <p id="mover-sub-ok" class="cambio-ok" hidden></p>
+            </div>
+            <form id="form-item-recom" class="recom-opinar-form" hidden>
+              <label class="recom-opinar-campo">
+                <span>Materia</span>
+                <input type="text" id="item-materia" class="admin-input" maxlength="120" required>
+              </label>
+              <label class="recom-opinar-campo">
+                <span>Nombre del profe</span>
+                <input type="text" id="item-profe" class="admin-input" maxlength="120" required>
+              </label>
+              <label class="recom-opinar-campo">
+                <span>Estrellas (1 a 5)</span>
+                <input type="number" id="item-estrellas" class="admin-input" min="1" max="5" step="1" value="5" required>
+              </label>
+              <label class="recom-opinar-campo">
+                <span>Experiencia</span>
+                <textarea id="item-experiencia" class="admin-input" maxlength="2000" rows="3" required></textarea>
+              </label>
+              <p id="item-error" class="modal-error" hidden></p>
+              <div class="recom-opinar-acciones">
+                <button type="submit" id="btn-guardar-item" class="modal-enviar">Guardar</button>
+                <button type="button" id="btn-cancelar-item" class="btn-cerrar-sesion">Cancelar</button>
+              </div>
+            </form>
+            <div id="admin-seccion-items" class="recom-admin-lista"></div>
+          </div>
+
+          <div class="recom-admin-filtros">
+            <button type="button" class="recom-admin-filtro activo" data-recom-admin="espera">En espera</button>
+            <button type="button" class="recom-admin-filtro" data-recom-admin="rechazadas">Rechazadas</button>
+          </div>
+
+          <div id="recom-admin-lista" class="recom-admin-lista"></div>
+          <div id="recom-admin-detalle" class="recom-admin-detalle" hidden></div>
+        </section>
+
+        <!-- ---- Sección: Preguntas frecuentes ---- -->
+        <section id="admin-seccion-faq" class="admin-seccion-panel" hidden>
+          <h2 class="admin-titulo">Preguntas frecuentes</h2>
+          <p class="admin-sub">Creá secciones y dentro de cada una agregá las preguntas y respuestas que van a ver los visitantes.</p>
+
+          <div class="estructura-admin">
+            <h3>Secciones</h3>
+            <p class="cambio-aviso">Los visitantes ven: Preguntas frecuentes → sección → preguntas.</p>
+            <form id="form-nueva-faq-seccion" class="secciones-crear">
+              <input type="text" id="nueva-faq-titulo" class="admin-input" placeholder="Nombre de la sección (ej: Sobre las recomendaciones)" maxlength="120" required>
+              <button type="submit" class="modal-enviar">Crear sección</button>
+            </form>
+            <p id="faq-admin-error" class="modal-error" hidden></p>
+            <p id="faq-admin-ok" class="cambio-ok" hidden></p>
+            <div id="admin-faq-lista" class="faq-admin-lista"></div>
+          </div>
+        </section>
+
+        <!-- ---- Sección: Grupos de WhatsApp ---- -->
+        <section id="admin-seccion-grupos" class="admin-seccion-panel" hidden>
+          <h2 class="admin-titulo">Grupos de WhatsApp</h2>
+          <p class="admin-sub">Creá una sección con su título y adentro cargá los grupos con sus links. En la web, el visitante entra a la sección y toca el grupo para abrir el link.</p>
+
+          <div class="estructura-admin">
+            <h3 id="grupo-admin-form-titulo">Nueva sección</h3>
+            <form id="form-grupo-seccion" class="grupo-admin-form" autocomplete="off">
+              <label class="recom-opinar-campo">
+                <span>Título de la sección</span>
+                <input type="text" id="grupo-titulo" class="admin-input" maxlength="120" placeholder="Ej: PRIMER AÑO" required>
+              </label>
+              <div class="recom-opinar-acciones">
+                <button type="submit" id="btn-guardar-grupo-seccion" class="modal-enviar">Agregar sección</button>
+                <button type="button" id="btn-cancelar-grupo-seccion" class="btn-cerrar-sesion" hidden>Cancelar</button>
+              </div>
+            </form>
+            <p id="grupo-admin-error" class="modal-error" hidden></p>
+            <p id="grupo-admin-ok" class="cambio-ok" hidden></p>
+
+            <div id="admin-grupos-lista" class="admin-grupos-lista"></div>
+          </div>
+        </section>
+
+      </div>
+    </section>
+
+    <!-- ==================== PREGUNTAS FRECUENTES ==================== -->
+    <section id="zona-faq" class="zona-faq" hidden>
+      <button id="volver-faq" class="boton-volver" type="button">← Volver</button>
+      <div class="faq-caja">
+        <h3 id="faq-titulo" class="recom-pantalla-titulo">PREGUNTAS FRECUENTES</h3>
+        <div class="faq-lista" id="faq-lista"></div>
+      </div>
+    </section>
+    <!-- ==================== GRUPOS DE WHATSAPP ==================== -->
+    <section id="zona-grupos" class="zona-faq" hidden>
+      <button id="volver-grupos" class="boton-volver" type="button">← Volver</button>
+      <div class="faq-caja">
+        <h3 id="grupos-titulo" class="recom-pantalla-titulo">GRUPOS DE WHATSAPP</h3>
+        <p id="grupos-sub" class="grupos-sub">Elegí una sección para ver los grupos.</p>
+        <div id="grupos-lista" class="grupos-lista"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Ventana de solicitud de contraseña -->
+  <div id="modal-acceso" class="modal">
+    <div id="modal-fondo" class="modal-fondo"></div>
+    <div class="modal-caja" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+      <button id="modal-cerrar" class="modal-cerrar" aria-label="Cerrar">×</button>
+      <h2 id="modal-titulo">Acceso restringido</h2>
+      <form id="form-acceso" autocomplete="off">
+        <label for="modal-clave">Contraseña</label>
+        <input type="password" id="modal-clave" autocomplete="current-password" required>
+        <p id="modal-error" class="modal-error" hidden></p>
+        <button type="submit" id="modal-enviar" class="modal-enviar">Entrar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirmación de cambio de contraseña -->
+  <div id="modal-confirmar" class="modal">
+    <div id="modal-confirmar-fondo" class="modal-fondo"></div>
+    <div class="modal-caja" role="dialog" aria-modal="true" aria-labelledby="modal-confirmar-titulo">
+      <h2 id="modal-confirmar-titulo">¿Confirmar el cambio?</h2>
+      <p id="modal-confirmar-texto" class="modal-confirmar-texto">Se actualizará la contraseña de administrador y las demás sesiones iniciadas quedarán cerradas.</p>
+      <div class="modal-confirmar-botones">
+        <button id="modal-confirmar-si" class="modal-enviar">Confirmar</button>
+        <button id="modal-confirmar-no" class="btn-cerrar-sesion">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recomendación de profesor (vista completa) -->
+  <div id="modal-recomendacion" class="modal">
+    <div id="modal-recomendacion-fondo" class="modal-fondo"></div>
+    <div class="modal-caja" role="dialog" aria-modal="true" aria-labelledby="modal-recomendacion-titulo">
+      <button id="modal-recomendacion-cerrar" class="modal-cerrar" aria-label="Cerrar">×</button>
+      <div id="modal-recomendacion-contenido"></div>
+    </div>
+  </div>
+
+  <script src="site-data.js?v=20261214a"></script>
+  <script src="horarios-data.js?v=20261205a"></script>
+  <script src="script.js?v=20261205a"></script>
+</body>
+</html>
